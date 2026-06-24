@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Study Buddy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">AI Study Buddy</div>
+    <div class="nav-actions">
+      <button id="showLoginBtn" class="ghost">Login</button>
+      <button id="showSignupBtn">Sign Up</button>
+      <button id="logoutBtn" class="ghost hidden">Logout</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="landing" class="hero">
+      <div>
+        <p class="eyebrow">CSCI 355 Project 2</p>
+        <h1>Study faster with an AI tutor.</h1>
+        <p class="subtitle">
+          Create an account, ask study questions, save AI answers, rename saved chats, and delete old history.
+        </p>
+        <button id="heroSignupBtn">Get Started</button>
+      </div>
+      <div class="hero-card">
+        <h3>Features</h3>
+        <ul>
+          <li>User signup and login</li>
+          <li>SQLite database</li>
+          <li>Gemini AI API</li>
+          <li>CRUD chat history</li>
+          <li>Responsive frontend</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="authSection" class="auth-grid">
+      <form id="signupForm" class="card">
+        <h2>Create Account</h2>
+        <label>Username</label>
+        <input id="signupUsername" required />
+        <label>Email</label>
+        <input id="signupEmail" type="email" required />
+        <label>Password</label>
+        <input id="signupPassword" type="password" minlength="6" required />
+        <button type="submit">Sign Up</button>
+      </form>
+
+      <form id="loginForm" class="card">
+        <h2>Login</h2>
+        <label>Email</label>
+        <input id="loginEmail" type="email" required />
+        <label>Password</label>
+        <input id="loginPassword" type="password" required />
+        <button type="submit">Login</button>
+      </form>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <div class="dashboard-header">
+        <div>
+          <p class="eyebrow">Protected Dashboard</p>
+          <h2 id="welcomeText">Welcome</h2>
+        </div>
+      </div>
+
+      <div class="app-grid">
+        <section class="card">
+          <h3>Ask Gemini</h3>
+          <form id="chatForm">
+            <label>Your question</label>
+            <textarea id="promptInput" placeholder="Example: Explain CSS flexbox in simple terms." required></textarea>
+            <button type="submit">Ask AI</button>
+          </form>
+          <div id="answerBox" class="answer-box hidden"></div>
+        </section>
+
+        <section class="card">
+          <h3>Saved Chat History</h3>
+          <div id="chatList" class="chat-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <div id="message" class="message hidden"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
